@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Butcher — Premium Meat Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #100a06;
+    --bg2: #1a0e09;
+    --bg3: #231408;
+    --border: #3a1e0e;
+    --border2: #4d2810;
+    --red: #8b2e10;
+    --red2: #a83818;
+    --red3: #c04020;
+    --gold: #d4a843;
+    --gold2: #e8c060;
+    --gold3: #f0d080;
+    --text: #f0e6d3;
+    --text2: #c8a880;
+    --text3: #8a6040;
+    --text4: #5a3820;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Crimson Text',serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+  ::-webkit-scrollbar{width:5px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+  /* ─── NAVBAR ─── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(16,10,6,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo-main{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--gold2);letter-spacing:2px}
+  .logo-sub{font-size:10px;color:var(--text3);letter-spacing:5px;text-transform:uppercase;margin-top:2px}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{color:var(--text3);text-decoration:none;font-size:15px;letter-spacing:1px;transition:color .2s;text-transform:uppercase}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .cart-trigger{background:var(--red);border:none;color:var(--text);padding:10px 22px;border-radius:3px;cursor:pointer;font-family:'Crimson Text',serif;font-size:15px;display:flex;align-items:center;gap:10px;transition:background .2s;letter-spacing:.5px}
+  .cart-trigger:hover{background:var(--red2)}
+  .badge{background:var(--gold2);color:var(--bg);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;font-family:Georgia}
+
+  /* ─── HERO ─── */
+  .hero{margin-top:68px;min-height:92vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(139,46,16,.35) 0%,transparent 70%),linear-gradient(180deg,#1a0e09 0%,#100a06 100%)}
+  .hero-bg-text{position:absolute;font-family:'Playfair Display',serif;font-size:clamp(120px,18vw,280px);font-weight:900;color:rgba(139,46,16,.06);white-space:nowrap;top:50%;left:50%;transform:translate(-50%,-50%);letter-spacing:-10px;user-select:none;pointer-events:none}
+  .hero-content{text-align:center;position:relative;z-index:2;padding:40px 24px}
+  .hero-eyebrow{font-size:12px;letter-spacing:6px;color:var(--red2);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px}
+  .hero-eyebrow::before,.hero-eyebrow::after{content:'';width:40px;height:1px;background:var(--border2)}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,96px);font-weight:900;line-height:.95;color:var(--text)}
+  .hero-title em{color:var(--gold2);font-style:italic}
+  .hero-subtitle{font-size:20px;color:var(--text3);margin-top:20px;font-style:italic;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.5}
+  .hero-actions{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+  .btn-primary{background:var(--red);border:none;color:var(--text);padding:14px 36px;font-family:'Crimson Text',serif;font-size:17px;border-radius:3px;cursor:pointer;transition:background .2s;letter-spacing:.5px}
+  .btn-primary:hover{background:var(--red2)}
+  .btn-outline{background:transparent;border:1px solid var(--border2);color:var(--text2);padding:14px 36px;font-family:'Crimson Text',serif;font-size:17px;border-radius:3px;cursor:pointer;transition:all .2s;letter-spacing:.5px}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-stats{display:flex;gap:40px;justify-content:center;margin-top:56px;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--gold2)}
+  .stat-label{font-size:12px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+  .hero-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text4);font-size:12px;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+  /* ─── SECTION ─── */
+  section{max-width:1200px;margin:0 auto;padding:80px 28px}
+  .section-header{text-align:center;margin-bottom:52px}
+  .section-eyebrow{font-size:11px;letter-spacing:5px;color:var(--red2);text-transform:uppercase;margin-bottom:12px}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,48px);font-weight:900;color:var(--text)}
+  .section-divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);margin:16px auto 0}
+
+  /* ─── SPECIALS BANNER ─── */
+  .specials-band{background:linear-gradient(135deg,#2a1008,#1a0e09,#230e05);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 28px;overflow:hidden;position:relative}
+  .specials-track{display:flex;gap:60px;animation:scroll-left 25s linear infinite;white-space:nowrap}
+  @keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .special-item{font-size:14px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+  .special-item strong{color:var(--gold)}
+
+  /* ─── CATEGORY FILTERS ─── */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+  .filter-btn{background:transparent;border:1px solid var(--border);color:var(--text3);padding:9px 22px;border-radius:30px;cursor:pointer;font-family:'Crimson Text',serif;font-size:15px;transition:all .2s;letter-spacing:.5px}
+  .filter-btn:hover{border-color:var(--red);color:var(--text2)}
+  .filter-btn.active{background:var(--red);border-color:var(--red);color:var(--text)}
+
+  /* ─── SEARCH ─── */
+  .search-wrap{position:relative;max-width:400px;margin:0 auto 40px}
+  .search-wrap input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:3px;padding:13px 16px 13px 46px;color:var(--text);font-family:'Crimson Text',serif;font-size:16px;outline:none;transition:border .2s}
+  .search-wrap input:focus{border-color:var(--red)}
+  .search-wrap input::placeholder{color:var(--text4)}
+  .search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:18px;opacity:.5;pointer-events:none}
+
+  /* ─── PRODUCT GRID ─── */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+  .card{background:linear-gradient(160deg,#231408 0%,#1a0e09 100%);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer}
+  .card:hover{transform:translateY(-4px);border-color:#6b2a0f;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .card-img{background:linear-gradient(135deg,#3a1e0e,#2a1208);padding:32px 24px 24px;text-align:center;position:relative;min-height:140px;display:flex;align-items:center;justify-content:center}
+  .card-emoji{font-size:62px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.6));transition:transform .3s}
+  .card:hover .card-emoji{transform:scale(1.08)}
+  .card-tag{position:absolute;top:12px;right:12px;font-size:10px;padding:4px 9px;border-radius:3px;letter-spacing:.5px;text-transform:uppercase;font-weight:600}
+  .tag-bestseller{background:var(--red);color:var(--text)}
+  .tag-popular{background:#4a2a60;color:#d0a0ff}
+  .tag-premium{background:#3a2a08;color:var(--gold2)}
+  .tag-family{background:#0a2a1a;color:#60c080}
+  .tag-house{background:#1a1a3a;color:#8090ff}
+  .card-body{padding:18px}
+  .card-cat{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red2);margin-bottom:4px}
+  .card-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--text);line-height:1.2}
+  .card-grade{font-size:12px;color:var(--text4);margin-top:3px;letter-spacing:.5px}
+  .card-desc{font-size:14px;color:var(--text3);margin-top:10px;line-height:1.55;font-style:italic}
+  .card-footer{display:flex;align-items:flex-end;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+  .card-price{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold2)}
+  .card-weight{font-size:12px;color:var(--text4);margin-top:2px}
+  .add-btn{background:var(--red);border:none;color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .1s}
+  .add-btn:hover{background:var(--red2)}
+  .add-btn:active{transform:scale(.88)}
+  .in-cart-indicator{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gold);margin-top:8px}
+  .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  /* ─── FEATURES ─── */
+  .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+  .feature-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:32px 24px;text-align:center;transition:border-color .2s}
+  .feature-card:hover{border-color:var(--border2)}
+  .feature-icon{font-size:40px;margin-bottom:16px}
+  .feature-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--text);margin-bottom:8px}
+  .feature-desc{font-size:14px;color:var(--text3);line-height:1.6;font-style:italic}
+
+  /* ─── EMPTY ─── */
+  .empty{text-align:center;padding:80px 20px;color:var(--text4);font-size:20px;font-style:italic}
+
+  /* ─── CART DRAWER ─── */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:600;opacity:0;pointer-events:none;transition:opacity .3s}
+  .overlay.open{opacity:1;pointer-events:all}
+  .drawer{position:fixed;right:0;top:0;bottom:0;width:min(400px,100vw);background:#170d08;border-left:1px solid var(--border);z-index:601;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{padding:22px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+  .drawer-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold2)}
+  .drawer-close{background:none;border:none;color:var(--text3);font-size:22px;cursor:pointer;line-height:1;transition:color .2s}
+  .drawer-close:hover{color:var(--text)}
+  .drawer-body{flex:1;overflow-y:auto;padding:16px 24px}
+  .cart-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+  .ci-emoji{font-size:32px;flex-shrink:0}
+  .ci-info{flex:1;min-width:0}
+  .ci-name{font-family:'Playfair Display',serif;font-size:15px;color:var(--text)}
+  .ci-price{font-size:13px;color:var(--gold);margin-top:2px}
+  .ci-controls{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .qty-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text2);width:28px;height:28px;border-radius:3px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .qty-btn:hover{background:var(--border2)}
+  .qty-num{font-family:'Playfair Display',serif;font-size:16px;color:var(--text);min-width:24px;text-align:center}
+  .ci-remove{background:none;border:none;color:var(--text4);cursor:pointer;font-size:16px;padding:4px;transition:color .2s;flex-shrink:0}
+  .ci-remove:hover{color:#c04020}
+  .drawer-footer{padding:20px 24px;border-top:1px solid var(--border);flex-shrink:0}
+  .subtotal-row{display:flex;justify-content:space-between;font-size:14px;color:var(--text3);margin-bottom:8px}
+  .total-row{display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:22px;color:var(--gold2);margin-bottom:20px;padding-top:10px;border-top:1px solid var(--border)}
+  .checkout-btn{width:100%;background:var(--red);border:none;color:var(--text);padding:15px;font-family:'Playfair Display',serif;font-size:17px;border-radius:3px;cursor:pointer;transition:background .2s;letter-spacing:1px}
+  .checkout-btn:hover{background:var(--red2)}
+  .clear-btn{width:100%;background:transparent;border:1px solid var(--border);color:var(--text3);padding:10px;font-family:'Crimson Text',serif;font-size:14px;border-radius:3px;cursor:pointer;margin-top:10px;transition:all .2s;letter-spacing:.5px}
+  .clear-btn:hover{border-color:#c04020;color:#c04020}
+  .empty-cart{text-align:center;padding:60px 20px;color:var(--text4);font-style:italic;font-size:18px;line-height:1.6}
+
+  /* ─── CHECKOUT MODAL ─── */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:700;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+  .modal-overlay.open{opacity:1;pointer-events:all}
+  .modal{background:#1a0e09;border:1px solid var(--border2);border-radius:8px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;animation:modal-in .3s ease}
+  @keyframes modal-in{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-head{padding:28px 32px 0;display:flex;justify-content:space-between;align-items:center}
+  .modal-title{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold2)}
+  .modal-close{background:none;border:none;color:var(--text3);font-size:22px;cursor:pointer}
+  .modal-body{padding:24px 32px 32px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .form-group.full{grid-column:1/-1}
+  label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}
+  input[type=text],input[type=email],input[type=tel],select,textarea{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:3px;padding:11px 14px;color:var(--text);font-family:'Crimson Text',serif;font-size:15px;outline:none;transition:border .2s;width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--red)}
+  input::placeholder,textarea::placeholder{color:var(--text4)}
+  select option{background:#1a0e09}
+  .order-summary{background:var(--bg3);border-radius:4px;padding:16px;margin:20px 0}
+  .os-title{font-family:'Playfair Display',serif;font-size:15px;color:var(--text2);margin-bottom:12px}
+  .os-item{display:flex;justify-content:space-between;font-size:14px;color:var(--text3);padding:4px 0}
+  .os-total{display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);border-top:1px solid var(--border);margin-top:8px;padding-top:10px}
+  .place-btn{width:100%;background:var(--red);border:none;color:var(--text);padding:16px;font-family:'Playfair Display',serif;font-size:18px;border-radius:3px;cursor:pointer;transition:background .2s;letter-spacing:1px;margin-top:8px}
+  .place-btn:hover{background:var(--red2)}
+
+  /* ─── SUCCESS ─── */
+  .success-state{text-align:center;padding:48px 32px}
+  .success-icon{font-size:64px;margin-bottom:20px;animation:pop .4s ease}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  .success-title{font-family:'Playfair Display',serif;font-size:28px;color:var(--gold2);margin-bottom:10px}
+  .success-msg{font-size:16px;color:var(--text3);font-style:italic;line-height:1.6}
+  .order-num{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:12px 20px;display:inline-block;font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin:20px 0;letter-spacing:2px}
+
+  /* ─── FOOTER ─── */
+  footer{background:#0d0805;border-top:1px solid var(--border);padding:60px 28px 30px}
+  .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:40px}
+  .footer-brand .logo-main{font-size:20px}
+  .footer-brand p{font-size:14px;color:var(--text3);margin-top:12px;line-height:1.7;font-style:italic}
+  .footer-col h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--text2);margin-bottom:16px;letter-spacing:.5px}
+  .footer-col ul{list-style:none}
+  .footer-col li{font-size:14px;color:var(--text3);margin-bottom:8px;cursor:pointer;transition:color .2s}
+  .footer-col li:hover{color:var(--gold)}
+  .footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;font-size:13px;color:var(--text4)}
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:#2a1208;border:1px solid var(--border2);border-radius:4px;padding:12px 24px;font-size:15px;color:var(--text);z-index:800;transition:transform .3s;white-space:nowrap}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .form-row{grid-template-columns:1fr}
+    .hero-stats{gap:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="logo-main">THE BUTCHER</span>
+      <span class="logo-sub">Est. 1987 · Premium Cuts</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#catalog">Shop</a></li>
+      <li><a href="#features">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-trigger" onclick="toggleCart()">
+        🛒 Cart
+        <span class="badge" id="cart-badge" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text">BUTCHER</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Quality</div>
+    <h1 class="hero-title">Finest <em>Cuts,</em><br>Delivered Fresh</h1>
+    <p class="hero-subtitle">Hand-selected every morning by our master butchers. From farm to your table.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      <button class="btn-outline">Our Story</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">37+</div><div class="stat-label">Years Open</div></div>
+      <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Happy Clients</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Cuts Available</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Fresh Daily</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ Scroll</div>
+</div>
+
+<!-- SPECIALS BANNER -->
+<div class="specials-band">
+  <div class="specials-track" id="specials-track"></div>
+</div>
+
+<!-- CATALOG SECTION -->
+<section id="catalog">
+  <div class="section-header">
+    <div class="section-eyebrow">Fresh Daily</div>
+    <h2 class="section-title">Our Premium Cuts</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Search cuts, sausages, poultry…" oninput="renderGrid()"/>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="product-grid"></div>
+</section>
+
+<!-- WHY US -->
+<section id="features" style="background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);max-width:100%;padding:80px 28px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header">
+      <div class="section-eyebrow">The Butcher Difference</div>
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🌿</div>
+        <div class="feature-title">100% Grass-Fed</div>
+        <div class="feature-desc">All our beef is sourced from certified grass-fed farms with ethical practices.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔪</div>
+        <div class="feature-title">Master Butchers</div>
+        <div class="feature-desc">Every cut is prepared by hand by our experienced butchers with decades of skill.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">❄️</div>
+        <div class="feature-title">Cold Chain Delivery</div>
+        <div class="feature-desc">Temperature-controlled delivery ensures your meat arrives perfectly fresh.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <div class="feature-title">USDA Certified</div>
+        <div class="feature-desc">Prime and Choice grades certified by USDA for uncompromised quality standards.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-main">THE BUTCHER</span><span class="logo-sub">Est. 1987 · Premium Cuts</span></div>
+      <p>Serving the finest cuts since 1987. Quality, tradition, and passion in every slice.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li>Beef</li><li>Pork</li><li>Lamb</li><li>Poultry</li><li>Sausages</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li>About Us</li><li>Sourcing</li><li>Delivery Info</li><li>Returns</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>📍 123 Butcher Lane</li>
+        <li>📞 (555) 874-2290</li>
+        <li>✉️ hello@thebutcher.com</li>
+        <li>🕐 Mon–Sat 7am–7pm</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 The Butcher Shop. All rights reserved.</span>
+    <span>Made with ❤️ for meat lovers</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <span class="drawer-title">Your Order</span>
+    <button class="drawer-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-footer" id="drawer-footer" style="display:none">
+    <div class="subtotal-row"><span>Subtotal</span><span id="subtotal-val">$0.00</span></div>
+    <div class="subtotal-row"><span>Delivery</span><span style="color:var(--gold)">FREE</span></div>
+    <div class="total-row"><span>Total</span><span id="total-val">$0.00</span></div>
+    <button class="checkout-btn" onclick="openCheckout()">PROCEED TO CHECKOUT</button>
+    <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <span class="modal-title">Checkout</span>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  {id:1,name:"Ribeye Steak",cat:"Beef",price:28.99,weight:"12 oz",grade:"USDA Prime",desc:"Well-marbled, intensely rich. The king of steaks.",emoji:"🥩",tag:"bestseller"},
+  {id:2,name:"T-Bone Steak",cat:"Beef",price:24.99,weight:"14 oz",grade:"USDA Choice",desc:"Two cuts in one — tenderloin and strip.",emoji:"🥩",tag:null},
+  {id:3,name:"New York Strip",cat:"Beef",price:26.49,weight:"10 oz",grade:"USDA Prime",desc:"Firm texture, bold flavor. A steakhouse classic.",emoji:"🥩",tag:"popular"},
+  {id:4,name:"Ground Beef 80/20",cat:"Beef",price:7.49,weight:"1 lb",grade:"Fresh Daily",desc:"Perfect blend for burgers, meatballs & more.",emoji:"🫙",tag:null},
+  {id:5,name:"Beef Short Ribs",cat:"Beef",price:18.99,weight:"2 lbs",grade:"USDA Choice",desc:"Slow-braise perfection. Fall-off-the-bone tender.",emoji:"🍖",tag:null},
+  {id:6,name:"Baby Back Ribs",cat:"Pork",price:15.99,weight:"2 lbs",grade:"Heritage Breed",desc:"Tender, meaty ribs. Smoke-ready cut.",emoji:"🍖",tag:null},
+  {id:7,name:"Pork Shoulder",cat:"Pork",price:9.99,weight:"3 lbs",grade:"Heritage Breed",desc:"Slow-cook favorite. Falls apart beautifully.",emoji:"🍖",tag:"family"},
+  {id:8,name:"Pork Chops",cat:"Pork",price:11.49,weight:"2 pcs",grade:"Heritage Breed",desc:"Thick-cut, bone-in. Juicy and full of flavor.",emoji:"🍗",tag:null},
+  {id:9,name:"Lamb Chops",cat:"Lamb",price:32.99,weight:"8 oz ea",grade:"Grass-Fed",desc:"French-trimmed, elegant and full of depth.",emoji:"🍗",tag:"premium"},
+  {id:10,name:"Leg of Lamb",cat:"Lamb",price:29.99,weight:"4 lbs",grade:"Grass-Fed",desc:"Whole bone-in leg. Perfect for Sunday roasts.",emoji:"🍖",tag:null},
+  {id:11,name:"Whole Chicken",cat:"Poultry",price:11.99,weight:"4 lbs",grade:"Free Range",desc:"Air-chilled for superior texture and taste.",emoji:"🐔",tag:null},
+  {id:12,name:"Chicken Thighs",cat:"Poultry",price:5.99,weight:"1 lb",grade:"Free Range",desc:"Bone-in, skin-on — juicy every single time.",emoji:"🍗",tag:"popular"},
+  {id:13,name:"Duck Breast",cat:"Poultry",price:19.49,weight:"8 oz",grade:"Free Range",desc:"Rich, buttery duck breast. Restaurant-quality.",emoji:"🦆",tag:"premium"},
+  {id:14,name:"Italian Sausage",cat:"Sausages",price:8.49,weight:"1 lb",grade:"House Made",desc:"Spiced in-house with fennel and fresh herbs.",emoji:"🌭",tag:"house"},
+  {id:15,name:"Smoked Bratwurst",cat:"Sausages",price:9.99,weight:"1 lb",grade:"House Made",desc:"Cold-smoked over applewood. Grill perfection.",emoji:"🌭",tag:"house"},
+  {id:16,name:"Chorizo",cat:"Sausages",price:10.49,weight:"12 oz",grade:"House Made",desc:"Bold Spanish-style with paprika and garlic.",emoji:"🌭",tag:null},
+];
+
+const tagLabels = {bestseller:"Best Seller",popular:"Popular",premium:"Premium",family:"Family Size",house:"House Special"};
+const tagClasses = {bestseller:"tag-bestseller",popular:"tag-popular",premium:"tag-premium",family:"tag-family",house:"tag-house"};
+const categories = ["All","Beef","Pork","Lamb","Poultry","Sausages"];
+let activeCategory = "All";
+let cart = [];
+
+// Specials banner
+const specials = ["🔥 Weekend Special: 20% off Ribeye","✨ New: House-Made Chorizo","🌿 All Lamb is Grass-Fed & Certified","🚚 Free Delivery on Orders Over $50","❄️ Fresh Stock Arrives Daily at 7am","🏆 USDA Prime — Limited Quantities"];
+const track = document.getElementById('specials-track');
+[...specials,...specials].forEach(s => {
+  const el = document.createElement('span');
+  el.className = 'special-item';
+  el.innerHTML = `<strong>${s.split(':')[0].replace(/^(.*?)(?=:)/,'$1')}</strong>${s.includes(':')?': '+s.split(':').slice(1).join(':'):''}`;
+  el.textContent = s;
+  track.appendChild(el);
+});
+
+// Category filters
+const filtersEl = document.getElementById('filters');
+categories.forEach(c => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn' + (c === 'All' ? ' active' : '');
+  btn.textContent = c;
+  btn.onclick = () => {
+    activeCategory = c;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid();
+  };
+  filtersEl.appendChild(btn);
+});
+
+function renderGrid() {
+  const search = document.getElementById('search-input').value.toLowerCase();
+  const filtered = products.filter(p =>
+    (activeCategory === 'All' || p.cat === activeCategory) &&
+    p.name.toLowerCase().includes(search)
+  );
+  const grid = document.getElementById('product-grid');
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty">No cuts found. Try a different search.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(p => {
+    const inCart = cart.find(i => i.id === p.id);
+    return `<div class="card">
+      <div class="card-img">
+        <span class="card-emoji">${p.emoji}</span>
+        ${p.tag ? `<span class="card-tag ${tagClasses[p.tag]}">${tagLabels[p.tag]}</span>` : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${p.cat}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-grade">${p.grade}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer">
+          <div>
+            <div class="card-price">$${p.price.toFixed(2)}</div>
+            <div class="card-weight">${p.weight}</div>
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})" title="Add to cart">+</button>
+        </div>
+        ${inCart ? `<div class="in-cart-indicator"><span class="dot"></span>${inCart.qty} in cart</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...product, qty: 1});
+  updateCartUI();
+  renderGrid();
+  showToast(`${product.emoji} ${product.name} added to cart`);
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+  renderGrid();
+}
+
+function removeItem(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+  renderGrid();
+}
+
+function clearCart() {
+  cart = [];
+  updateCartUI();
+  renderGrid();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s,i) => s+i.qty, 0);
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'flex' : 'none';
+
+  const body = document.getElementById('drawer-body');
+  const footer = document.getElementById('drawer-footer');
+
+  if (!cart.length) {
+    body.innerHTML = '<div class="empty-cart">🥩<br><br>Your cart is empty.<br>Add some cuts to get started.</div>';
+    footer.style.display = 'none';
+    return;
+  }
+
+  body.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <span class="ci-emoji">${item.emoji}</span>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">$${(item.price * item.qty).toFixed(2)} · $${item.price.toFixed(2)} each</div>
+        <div class="ci-controls">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="ci-remove" onclick="removeItem(${item.id})">✕</button>
+    </div>
+  `).join('');
+
+  footer.style.display = 'block';
+  document.getElementById('subtotal-val').textContent = `$${total.toFixed(2)}`;
+  document.getElementById('total-val').textContent = `$${total.toFixed(2)}`;
+}
+
+function toggleCart() {
+  document.getElementById('drawer').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+
+function openCheckout() {
+  if (!cart.length) return;
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  const modalBody = document.getElementById('modal-body');
+  modalBody.innerHTML = `
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" placeholder="John"/></div>
+      <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="john@email.com"/></div>
+    <div class="form-group"><label>Phone</label><input type="tel" placeholder="+1 (555) 000-0000"/></div>
+    <div class="form-group"><label>Delivery Address</label><input type="text" placeholder="123 Main Street"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>City</label><input type="text" placeholder="New York"/></div>
+      <div class="form-group"><label>ZIP Code</label><input type="text" placeholder="10001"/></div>
+    </div>
+    <div class="form-group">
+      <label>Delivery Time Preference</label>
+      <select>
+        <option>Morning (7am – 12pm)</option>
+        <option>Afternoon (12pm – 5pm)</option>
+        <option>Evening (5pm – 8pm)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Special Instructions</label>
+      <textarea rows="2" placeholder="e.g. Leave at door, ring bell…" style="resize:vertical"></textarea>
+    </div>
+    <div class="order-summary">
+      <div class="os-title">Order Summary</div>
+      ${cart.map(i => `<div class="os-item"><span>${i.emoji} ${i.name} ×${i.qty}</span><span>$${(i.price*i.qty).toFixed(2)}</span></div>`).join('')}
+      <div class="os-item"><span>Delivery</span><span style="color:var(--gold)">FREE</span></div>
+      <div class="os-total"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+    </div>
+    <button class="place-btn" onclick="placeOrder()">🥩 PLACE ORDER — $${total.toFixed(2)}</button>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  toggleCart();
+}
+
+function closeCheckout() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function placeOrder() {
+  const orderNum = 'BTR-' + Math.floor(1000 + Math.random() * 9000);
+  document.getElementById('modal-body').innerHTML = `
+    <div class="success-state">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Order Placed!</div>
+      <div class="order-num">${orderNum}</div>
+      <div class="success-msg">Thank you for your order! Our butchers are preparing your cuts right now. You'll receive a confirmation shortly.<br><br><em>Expected delivery: Today within 2–4 hours.</em></div>
+      <br><br>
+      <button class="place-btn" onclick="closeCheckout();clearCart()">Close & Continue Shopping</button>
+    </div>
+  `;
+  document.getElementById('modal-title') && (document.querySelector('.modal-title').textContent = 'Order Confirmed');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Init
+renderGrid();
+updateCartUI();
+</script>
+</body>
+</html>
